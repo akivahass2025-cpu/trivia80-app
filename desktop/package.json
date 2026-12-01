@@ -1,0 +1,23 @@
+{
+  "name": "trivia80",
+  "productName": "Trivia80",
+  "version": "1.0.0",
+  "description": "טריוויה שנות ה-80",
+  "main": "main.js",
+  "author": "Trivia80",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "il.co.trivia80.desktop",
+    "productName": "Trivia80",
+    "files": ["main.js", "index.html", "icon.png"],
+    "win": {
+      "target": [{ "target": "portable", "arch": ["x64"] }],
+      "icon": "icon.png"
+    },
+    "portable": { "artifactName": "Trivia80.exe" }
+  }
+}

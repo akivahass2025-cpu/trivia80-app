@@ -1,0 +1,38 @@
+name: Build Windows app
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'desktop/**'
+      - 'app/src/main/assets/index.html'
+      - '.github/workflows/windows.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Copy game into desktop app
+        run: copy app\src\main\assets\index.html desktop\index.html
+        shell: cmd
+      - name: Install
+        working-directory: desktop
+        run: npm install --no-audit --no-fund
+      - name: Build portable exe
+        working-directory: desktop
+        run: npx electron-builder --win portable --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trivia80-windows
+          path: desktop/dist/Trivia80.exe
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: win-${{ github.run_number }}
+          name: טריוויה שנות ה-80 למחשב (בנייה ${{ github.run_number }})
+          files: desktop/dist/Trivia80.exe
